@@ -1,0 +1,90 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
+    "sharedGlobals": [
+      "{workspaceRoot}/tsconfig.base.json",
+      "{workspaceRoot}/.nvmrc"
+    ],
+    "production": [
+      "default",
+      "!{projectRoot}/**/*.test.ts",
+      "!{projectRoot}/vitest.config.ts"
+    ]
+  },
+  "targetDefaults": {
+    "build": {
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production"
+      ],
+      "outputs": [
+        "{projectRoot}/dist"
+      ],
+      "dependsOn": [
+        "codegen"
+      ]
+    },
+    "test": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production"
+      ],
+      "dependsOn": [
+        "codegen"
+      ]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production"
+      ],
+      "dependsOn": [
+        "codegen"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "continuous": true,
+      "dependsOn": [
+        "codegen"
+      ]
+    },
+    "start": {
+      "cache": false,
+      "continuous": true,
+      "dependsOn": [
+        "codegen"
+      ]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/eslint.config.js"
+      ],
+      "dependsOn": [
+        "codegen"
+      ]
+    },
+    "codegen": {
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/codegen.ts",
+        "{projectRoot}/src/**/*.{ts,tsx}",
+        "!{projectRoot}/src/graphql/generated/**",
+        "{workspaceRoot}/apps/api/src/graphql/schema.graphql"
+      ],
+      "outputs": [
+        "{projectRoot}/src/graphql/generated"
+      ]
+    }
+  },
+  "analytics": false
+}

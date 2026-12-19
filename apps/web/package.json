@@ -1,0 +1,40 @@
+{
+  "name": "@cafe-review/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "name": "web",
+    "targets": {
+      "dev": {
+        "dependsOn": [
+          "codegen",
+          {
+            "projects": [
+              "api"
+            ],
+            "target": "dev"
+          }
+        ]
+      }
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p .",
+    "lint": "eslint src",
+    "codegen": "graphql-codegen --config codegen.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

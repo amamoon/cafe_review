@@ -1,0 +1,45 @@
+{
+  "name": "cafe-review",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Collaborative cafe reviews prototype",
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "nx dev web",
+    "build": "nx run-many -t build",
+    "start": "nx build web && nx start api",
+    "test": "nx run-many -t test",
+    "typecheck": "nx run-many -t typecheck",
+    "graph": "nx graph",
+    "lint": "nx run-many -t lint",
+    "codegen": "nx run-many -t codegen"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/client-preset": "^7.0.1",
+    "@graphql-codegen/typescript": "^7.0.2",
+    "@graphql-codegen/typescript-resolvers": "^7.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "nx": "^24.1.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "overrides": {
+    "minimatch": "^11.0.10"
+  },
+  "allowScripts": {
+    "nx@24.1.1": true,
+    "fsevents@2.3.3": true,
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,100 @@
+type User {
+  id: Int!
+  username: String!
+}
+
+type Cafe {
+  id: Int!
+  name: String!
+  address: String!
+  mapsUrl: String
+  lat: Float
+  lng: Float
+  createdAt: String!
+  createdByName: String!
+  reviewCount: Int!
+  avgRating: Float
+  "Reviews of this cafe, newest edit first."
+  reviews: [Review!]!
+}
+
+type CafeRef {
+  id: Int!
+  name: String!
+}
+
+"What a Google Maps link contains, before it is saved as a cafe."
+type PlacePreview {
+  mapsUrl: String!
+  name: String!
+  address: String!
+  lat: Float
+  lng: Float
+  "Set when this place is already saved as a cafe."
+  existing: CafeRef
+}
+
+type Review {
+  id: Int!
+  cafeId: Int!
+  cafeName: String!
+  title: String!
+  body: String!
+  rating: Int!
+  "Increases on every save; send it back with updateReview."
+  version: Int!
+  createdAt: String!
+  updatedAt: String!
+  ownerId: Int!
+  ownerName: String!
+  updatedByName: String!
+  collaborators: [User!]!
+  "Whether the logged-in user wrote this review."
+  isOwner: Boolean!
+  "Whether the logged-in user can edit it (author or collaborator)."
+  canEdit: Boolean!
+}
+
+input CreateCafeInput {
+  mapsUrl: String!
+  name: String
+  address: String
+}
+
+input ReviewInput {
+  title: String!
+  body: String
+  rating: Int!
+}
+
+input ReviewUpdateInput {
+  title: String!
+  body: String!
+  rating: Int!
+  "The version you started editing from. A stale version fails with code CONFLICT."
+  version: Int!
+}
+
+type Query {
+  "The logged-in user, or null."
+  me: User
+  cafes: [Cafe!]!
+  cafe(id: Int!): Cafe!
+  cafePreview(mapsUrl: String!): PlacePreview!
+  review(id: Int!): Review!
+  "Reviews you wrote or collaborate on."
+  myReviews: [Review!]!
+}
+
+type Mutation {
+  signup(username: String!, password: String!): User!
+  login(username: String!, password: String!): User!
+  logout: Boolean!
+  createCafe(input: CreateCafeInput!): Cafe!
+  createReview(cafeId: Int!, input: ReviewInput!): Review!
+  updateReview(id: Int!, input: ReviewUpdateInput!): Review!
+  deleteReview(id: Int!): Boolean!
+  addCollaborator(reviewId: Int!, username: String!): Review!
+  "The author can remove anyone; a collaborator can remove themselves."
+  removeCollaborator(reviewId: Int!, userId: Int!): Review!
+}
